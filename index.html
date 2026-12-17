@@ -1,0 +1,736 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Campus Lost Item Tracker | Jamal Mohamed College</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #2563eb;
+            --primary-hover: #1d4ed8;
+            --secondary-color: #64748b;
+            --dark-color: #0f172a;
+            --light-color: #f8fafc;
+            --white: #ffffff;
+            --accent-color: #10b981;
+            --accent-hover: #059669;
+            --shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+            --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--light-color);
+            color: var(--dark-color);
+            line-height: 1.6;
+        }
+
+        /* Branding Header */
+        .branding-header {
+            background-color: var(--white);
+            text-align: center;
+            padding: 1rem 0;
+            border-bottom: 1px solid #f1f5f9;
+        }
+
+        .header-banner {
+            max-width: 650px;
+            width: 90%;
+            height: auto;
+            display: inline-block;
+            border-radius: 4vh;
+        }
+
+        /* Navbar */
+        nav {
+            background-color: var(--white);
+            box-shadow: var(--shadow);
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo {
+            font-size: 2.0rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--secondary-color);
+            font-weight: 500;
+            transition: color 0.3s;
+            position: relative;
+            padding: 0.2rem 0;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -2px;
+            left: 0;
+            background-color: var(--primary-color);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-color);
+        }
+
+        .nav-auth {
+            display: flex;
+            gap: 1rem;
+        }
+
+        /* Buttons */
+        .btn {
+            padding: 0.6rem 1.5rem;
+            border-radius: 8px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s;
+            cursor: pointer;
+            border: none;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background-color: var(--primary-color);
+            color: var(--white);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--primary-hover);
+            transform: translateY(-2px);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            color: var(--primary-color);
+            border: 2px solid var(--primary-color);
+        }
+
+        .btn-outline:hover {
+            background-color: var(--primary-color);
+            color: var(--white);
+        }
+
+        .btn-accent {
+            background-color: var(--accent-color);
+            color: var(--white);
+        }
+
+        .btn-accent:hover {
+            background-color: var(--accent-hover);
+            transform: translateY(-2px);
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 5rem 5%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            min-height: calc(100vh - 80px);
+            background: linear-gradient(135deg, #ffffff 0%, #05ffea 100%);
+        }
+
+        .hero-content {
+            flex: 1;
+            max-width: 1000px;
+
+        }
+
+        .hero-content h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 1.5rem;
+            color: var(--dark-color);
+        }
+
+        .hero-content p {
+            font-size: 1.2rem;
+            color: var(--dark-color);
+            margin-bottom: 2rem;
+
+        }
+
+        .hero-btns {
+            display: flex;
+            gap: 1.5rem;
+        }
+
+        .hero-image {
+
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 100px;
+
+        }
+
+        .hero-image {
+            animation: float 4s ease-in-out infinite;
+
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(0px);
+            }
+
+            50% {
+                transform: translateY(35px);
+            }
+
+            100% {
+                transform: translateY(0px);
+            }
+        }
+
+        /* Features Section */
+        .features {
+            padding: 5rem 5%;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            background-color: var(--white);
+        }
+
+        .feature-card {
+            padding: 2.5rem;
+            border-radius: 16px;
+            background: linear-gradient(135deg, #ffffff 0%, #05ffea 100%);
+            transition: transform 0.3s, box-shadow 0.3s;
+            text-align: center;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .feature-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--dark-color);
+        }
+
+        .feature-card h5 {
+            color: var(--dark-color);
+        }
+
+        /* ===== Slideshow Sections ===== */
+        .slideshow-section {
+            padding: 4rem 5%;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .slideshow-section.lost-section {
+            background: linear-gradient(135deg, #fef2f2 0%, #fff1f2 100%);
+        }
+
+        .slideshow-section.found-section {
+            background: linear-gradient(135deg, #f0fdf4 0%, #ecfdf5 100%);
+        }
+
+        .slideshow-header {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 2rem;
+        }
+
+        .slideshow-header .section-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .lost-section .section-icon {
+            background: linear-gradient(135deg, #ef4444, #dc2626);
+        }
+
+        .found-section .section-icon {
+            background: linear-gradient(135deg, #10b981, #059669);
+        }
+
+        .slideshow-header h2 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--dark-color);
+        }
+
+        .slideshow-header .item-count {
+            font-size: 0.9rem;
+            color: var(--secondary-color);
+            font-weight: 400;
+            margin-left: 0.5rem;
+        }
+
+        .slideshow-wrapper {
+            position: relative;
+            overflow: hidden;
+            mask-image: linear-gradient(to right, transparent, black 5%, black 95%, transparent);
+            -webkit-mask-image: linear-gradient(to right, transparent, black 5%, black 95%, transparent);
+        }
+
+        .slideshow-track {
+            display: flex;
+            gap: 1.5rem;
+            animation: slideScroll 30s linear infinite;
+            width: max-content;
+        }
+
+        .slideshow-wrapper:hover .slideshow-track {
+            animation-play-state: paused;
+        }
+
+        @keyframes slideScroll {
+            0% {
+                transform: translateX(0);
+            }
+
+            100% {
+                transform: translateX(-50%);
+            }
+        }
+
+        /* Item Cards */
+        .slide-card {
+            color: black;
+            min-width: 300px;
+            max-width: 300px;
+            background: #83b5ad 100%;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+
+        .slide-card:hover {
+            transform: translateY(-6px) scale(1.02);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .slide-card-image {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            background: linear-gradient(135deg, #9d8d8d, #9d8d8d);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .slide-card-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .slide-card-image .no-image-placeholder {
+            color: #94a3b8;
+            text-align: center;
+        }
+
+        .slide-card-image .no-image-placeholder svg {
+            width: 48px;
+            height: 48px;
+            margin-bottom: 0.5rem;
+            opacity: 0.5;
+        }
+
+        .slide-card-image .no-image-placeholder p {
+            font-size: 0.8rem;
+            opacity: 0.6;
+        }
+
+        .slide-card-body {
+            padding: 1.25rem;
+        }
+
+        .slide-card-body h4 {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--dark-color);
+            margin-bottom: 0.5rem;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .slide-card-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .meta-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.3rem;
+            padding: 0.25rem 0.6rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 500;
+        }
+
+        .meta-badge.category {
+            background: #eff6ff;
+            color: #2563eb;
+        }
+
+        .meta-badge.location {
+            background: #faf5ff;
+            color: #7c3aed;
+        }
+
+        .slide-card-date {
+            font-size: 0.8rem;
+            color: var(--secondary-color);
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 0.2rem 0.6rem;
+            border-radius: 20px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .status-badge.lost {
+            background: #fef2f2;
+            color: #dc2626;
+            border: 1px solid #fecaca;
+        }
+
+        .status-badge.found {
+            background: #f0fdf4;
+            color: #16a34a;
+            border: 1px solid #bbf7d0;
+        }
+
+        /* Empty state */
+        .slideshow-empty {
+            text-align: center;
+            padding: 3rem;
+            color: var(--secondary-color);
+        }
+
+        .slideshow-empty svg {
+            width: 64px;
+            height: 64px;
+            margin-bottom: 1rem;
+            opacity: 0.3;
+        }
+
+        .slideshow-empty p {
+            font-size: 1rem;
+        }
+
+        /* Footer */
+        footer {
+            padding: 3rem 5%;
+            background-color: var(--dark-color);
+            color: var(--white);
+            text-align: center;
+        }
+
+        footer p {
+            opacity: 0.7;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero {
+                flex-direction: column;
+                text-align: center;
+                padding-top: 3rem;
+            }
+
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero-btns {
+                justify-content: center;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .slideshow-section {
+                padding: 2.5rem 3%;
+            }
+
+            .slideshow-header h2 {
+                font-size: 1.4rem;
+            }
+
+            .slide-card {
+                min-width: 260px;
+                max-width: 260px;
+            }
+
+            .slide-card-image {
+                height: 140px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="branding-header">
+        <img src="assets/img/header_banner.png" alt="Jamal Mohamed College Header" class="header-banner">
+    </header>
+
+    <nav>
+        <a href="index.html" class="logo">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            Smart Campus Lost Item Tracker
+        </a>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="search.php">Search Items</a></li>
+            <li><a href="helpdesk.php">Help Desk</a></li>
+            <li><a href="admin_login.html">Admin</a></li>
+        </ul>
+        <div class="nav-auth">
+            <a href="login.html" class="btn btn-outline">Login</a>
+            <a href="register.html" class="btn btn-primary">Sign Up</a>
+        </div>
+    </nav>
+
+    <header class="hero">
+        <div class="hero-content">
+            <h1>Lost something? Find it here.</h1>
+            <p>The official Lost and Found portal for Jamal Mohamed College. We help students and staff recover their
+                lost belongings with ease.</p>
+            <div class="hero-btns">
+                <a href="login.html" class="btn btn-primary" style="padding: 1rem 2rem;">Add Item</a>
+                <a href="search.php" class="btn btn-outline" style="padding: 1rem 2rem;">Browse Lost Items</a>
+            </div>
+        </div>
+        <div class="hero-image">
+            <img src="assets/img/JMC_smartrack.png" alt="Jamal Mohamed College Header" class="header-banner">
+        </div>
+    </header>
+
+    <!-- Recent Lost Items Slideshow -->
+    <section class="slideshow-section lost-section" id="lostSection">
+        <div class="slideshow-header">
+            <div class="section-icon">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                    <line x1="8" y1="11" x2="14" y2="11"></line>
+                </svg>
+            </div>
+            <h2>Recent Lost Items <span class="item-count" id="lostCount"></span></h2>
+        </div>
+        <div class="slideshow-wrapper">
+            <div class="slideshow-track" id="lostTrack">
+                <!-- Items loaded dynamically -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Recent Found Items Slideshow -->
+    <section class="slideshow-section found-section" id="foundSection">
+        <div class="slideshow-header">
+            <div class="section-icon">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                    <line x1="11" y1="8" x2="11" y2="14"></line>
+                    <line x1="8" y1="11" x2="14" y2="11"></line>
+                </svg>
+            </div>
+            <h2>Recent Found Items <span class="item-count" id="foundCount"></span></h2>
+        </div>
+        <div class="slideshow-wrapper">
+            <div class="slideshow-track" id="foundTrack">
+                <!-- Items loaded dynamically -->
+            </div>
+        </div>
+    </section>
+
+    <section class="features">
+        <div class="feature-card">
+            <h3>Quick Reporting</h3>
+            <p>Easily report any item you've found or lost within seconds through our intuitive interface.</p>
+        </div>
+        <div class="feature-card">
+            <h3>Smart Search</h3>
+            <p>Search through our categorized database to find matches for your lost belongings effectively.</p>
+        </div>
+        <div class="feature-card">
+            <h3>Admin Verified</h3>
+            <p>Our administrators ensure that all reports are legitimate and help in the recovery process.</p>
+        </div>
+        <div class="feature-card">
+            <h3>24/7 Support</h3>
+            <p>Need help? Our Help Desk is always available to assist you with any portal-related queries.</p>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 Jamal Mohamed College - Smart Campus Lost Item Tracker Web Portal. All rights reserved.</p>
+    </footer>
+
+    <script>
+        function createCardHTML(item) {
+            const imageSection = item.image_path
+                ? `<div class="slide-card-image"><img src="${item.image_path}" alt="${item.title}" loading="lazy"></div>`
+                : `<div class="slide-card-image">
+                     <div class="no-image-placeholder">
+                       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                         <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                         <circle cx="8.5" cy="8.5" r="1.5"></circle>
+                         <polyline points="21 15 16 10 5 21"></polyline>
+                       </svg>
+                       <p>No Image</p>
+                     </div>
+                   </div>`;
+
+            const dateFormatted = new Date(item.date).toLocaleDateString('en-IN', {
+                day: 'numeric', month: 'short', year: 'numeric'
+            });
+
+            return `
+                <div class="slide-card">
+                    ${imageSection}
+                    <div class="slide-card-body">
+                        <h4>${item.title}</h4>
+                        <div class="slide-card-meta">
+                            <span class="meta-badge category">
+                                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"></path><line x1="7" y1="7" x2="7.01" y2="7"></line></svg>
+                                ${item.category}
+                            </span>
+                            <span class="meta-badge location">
+                                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+                                ${item.location}
+                            </span>
+                        </div>
+                        <div class="slide-card-date">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+                            ${dateFormatted}
+                            <span class="status-badge ${item.status}">${item.status}</span>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function showEmptyState(trackElement, type) {
+            trackElement.parentElement.innerHTML = `
+                <div class="slideshow-empty">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <path d="M8 15h8"></path>
+                        <line x1="9" y1="9" x2="9.01" y2="9"></line>
+                        <line x1="15" y1="9" x2="15.01" y2="9"></line>
+                    </svg>
+                    <p>No ${type} items reported yet</p>
+                </div>
+            `;
+        }
+
+        function populateSlideshow(items, trackId, countId, type) {
+            const track = document.getElementById(trackId);
+            const countEl = document.getElementById(countId);
+
+            if (!items || items.length === 0) {
+                showEmptyState(track, type);
+                countEl.textContent = '';
+                return;
+            }
+
+            countEl.textContent = `(${items.length} items)`;
+
+            // Build cards HTML
+            let cardsHTML = '';
+            items.forEach(item => {
+                cardsHTML += createCardHTML(item);
+            });
+
+            // Duplicate for seamless infinite scroll
+            track.innerHTML = cardsHTML + cardsHTML;
+
+            // Adjust animation speed based on number of items
+            const speed = Math.max(15, items.length * 5);
+            track.style.animationDuration = speed + 's';
+        }
+
+        // Fetch and render recent items
+        fetch('php/get_recent_items.php')
+            .then(response => response.json())
+            .then(data => {
+                populateSlideshow(data.lost, 'lostTrack', 'lostCount', 'lost');
+                populateSlideshow(data.found, 'foundTrack', 'foundCount', 'found');
+            })
+            .catch(error => {
+                console.error('Error fetching recent items:', error);
+                showEmptyState(document.getElementById('lostTrack'), 'lost');
+                showEmptyState(document.getElementById('foundTrack'), 'found');
+            });
+    </script>
+
+</body>
+
+</html>
